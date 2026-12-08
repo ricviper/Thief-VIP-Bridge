@@ -21,9 +21,47 @@ The tested VIP014-B prototype uses `CDG_PTBR_` followed by the Steam Workshop ID
 
 The proposed next version will support configurable language/community prefixes, including `PTBR-CDG_`, with legacy compatibility. This is not yet implemented or tested.
 
-## Intended player workflow
+## Quick tutorial: applying a translation
 
-Install the bridge once, place local campaigns in `fms/` (or subscribe via Steam Workshop), place compatible translation KPFs in `mods/`, enable the translation through Extras > Mods, then select and load the campaign. The bridge is not a translator and does not supply campaign content.
+> This guide describes the tested VIP014-B prototype. The bridge installation package is not yet published. Install it once when available; no per-campaign bridge edits are intended.
+
+1. Install the fan mission through Steam Workshop, or place its original ZIP/KPF in the game's `fms/` directory.
+2. Place the compatible translation KPF in `mods/`, using the naming convention above.
+3. In the game, open **Extras > Mods**, enable the translation and apply the changes.
+4. Select and load the corresponding fan mission. If it was already loaded, switch campaigns and return.
+
+The original campaign remains untouched.
+
+### Reusing an existing Thief Gold translation
+
+Existing NewDark/Thief Gold fan mission translations can be adapted for Remastered; translators do not necessarily need to start from scratch.
+
+1. Extract the existing translation into a working directory. Keep only the translated resources needed for the target campaign, such as `books/`, `strings/`, `intrface/` and translated maps.
+2. Compare them against the target FM version and Remastered resource layout. Preserve relative paths, language directories, string keys and mission numbers. Remove Gold-specific installer files and incompatible engine overrides. Check text encoding, accents, fonts, subtitles and changed content individually; renaming an old ZIP alone is not a guaranteed conversion.
+3. Add a `modinfo.json` at the archive root, for example:
+
+   ```json
+   {
+     "title": "Alcazar - Translation",
+     "author": "Your translation team",
+     "version": "1.0",
+     "description": "Fan mission translation for Thief Remastered"
+   }
+   ```
+
+4. ZIP the contents of the working directory (not the containing directory), then rename the archive to a genuine `.kpf` filename:
+
+   ```text
+   CDG_PTBR_1MIL_Alcazar_v1.kpf
+   ├── modinfo.json
+   ├── books/
+   ├── strings/
+   └── intrface/
+   ```
+
+5. Follow the player steps above and test objectives, difficulty labels, books, maps and subtitles in-game. For Workshop releases use the Workshop item ID instead of the local archive stem. Only distribute translations you have permission to share.
+
+The bridge handles resource priority, not automatic translation conversion. The example uses the current prototype prefix; configurable international prefixes are planned.
 
 ## Test history
 
