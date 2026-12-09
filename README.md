@@ -8,13 +8,21 @@ An independent community project by Ric Viper / Conselho dos Guardiões.
 
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
 
+## Downloads / Instalação PT-BR
+
+**[Release packages — Brazilian main edition and international alternatives](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v0.14.0-preview)**
+
+**[Guia de instalação em português brasileiro — VIP014-C](bridge/INSTALL-PTBR.md)**
+
+Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The new prefix is implemented but awaits final in-game validation. The ZIP packages require manual installation and the local RML patch; they are not automated installers.
+
 ## International editions
 
 [Choose your language edition and read the installation instructions](international/README.md).
 
 **Install only ONE bridge language edition at a time.** Each translation KPF must begin with the prefix corresponding to the installed edition, followed by the exact Workshop ID or normalized local FM filename stem. An incorrect prefix or identifier prevents VIP priority assignment, even if the mod is enabled.
 
-Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The original Brazilian edition is unchanged.
+Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The original VIP014-B source remains available in bridge/; the Brazilian VIP014-C preview is in experimental/VIP014-C/.
 
 ## Naming convention
 
@@ -27,7 +35,7 @@ The tested VIP014-B prototype uses `CDG_PTBR_` followed by the Steam Workshop ID
 | Local: `endless_rain_1.01.kpf` | `CDG_PTBR_endless_rain_1_01.kpf` |
 | Local: `1MIL_Alcazar_v1.kpf` | `CDG_PTBR_1MIL_Alcazar_v1.kpf` |
 
-Separate international editions now use fixed language prefixes. The proposed Brazilian `PTBR-CDG_` migration and legacy compatibility have not been implemented.
+Separate international editions use fixed language prefixes. The Brazilian VIP014-C preview implements `PTBR-CDG_` and legacy fallback; use the Portuguese guide above for that release. The examples in this section describe the historical VIP014-B prototype.
 
 ## Quick tutorial: applying a translation
 
@@ -92,4 +100,4 @@ The prototype assumes the standard `uber_mod_path` baseline and does not preserv
 
 Developed by Ric Viper / Conselho dos Guardiões. Thanks to the Thief modding community, including Aftonstjarna for MCM and community research, which informed the investigation. This independent project is not affiliated with Nightdive Studios. The repository license applies to original project code only, not the game, fan missions or third-party mods.
 
-Experimental Lua source and manual installation instructions are published in [bridge/](bridge/). No packaged installer is available yet. Contributions and reproducible test reports are welcome.
+Experimental Lua source and manual installation instructions are published in [bridge/](bridge/). Manual ZIP packages are available in Releases; no automated installer is available yet. Contributions and reproducible test reports are welcome.
