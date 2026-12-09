@@ -23,7 +23,7 @@ The proposed next version will support configurable language/community prefixes,
 
 ## Quick tutorial: applying a translation
 
-> This guide describes the tested VIP014-B prototype. The bridge installation package is not yet published. Install it once when available; no per-campaign bridge edits are intended.
+> This guide describes the tested VIP014-B prototype. The experimental source is available in [bridge/](bridge/). Follow the [installation guide](bridge/INSTALL.md) once; no per-campaign bridge edits are intended. A packaged installer is not yet available.
 
 1. Install the fan mission through Steam Workshop, or place its original ZIP/KPF in the game's `fms/` directory.
 2. Place the compatible translation KPF in `mods/`, using the naming convention above.
@@ -66,7 +66,7 @@ The bridge handles resource priority, not automatic translation conversion. The 
 ## Test history
 
 - VIP013-E: Steam Workshop translation priority and MCM startup integration tested on Windows.
-- VIP014-B: local Endless Rain with campaign metadata verified in logs; Alcazar without campaigninfo.json successfully entered gameplay, and the maintainer subsequently reported success after correcting the translation filename. Final Alcazar priority log verification pending.
+- VIP014-B: local Endless Rain with campaign metadata verified in logs; Alcazar without campaigninfo.json successfully entered gameplay, and the final session log confirmed active=true and successful priority assignment after correcting the translation filename (December 8, 2026, 20:28). The maintainer reported success.
 - GOG, MCM-free operation, multilingual configuration, and full regression testing remain pending.
 
 ## Known limitations
@@ -75,7 +75,7 @@ The prototype assumes the standard `uber_mod_path` baseline and does not preserv
 
 ## Roadmap
 
-- Preserve and publish the verified prototype source and reproducible installation instructions.
+- Original VIP014-B Lua source and manual installation guide published; packaged installer pending.
 - Add configurable language prefixes and explicit conflict handling.
 - Test Workshop/local switching, disabled translations, MCM-free startup and GOG.
 - Provide reversible installation without redistributing proprietary game files.
@@ -84,4 +84,4 @@ The prototype assumes the standard `uber_mod_path` baseline and does not preserv
 
 Developed by Ric Viper / Conselho dos Guardiões. Thanks to the Thief modding community, including Aftonstjarna for MCM and community research, which informed the investigation. This independent project is not affiliated with Nightdive Studios. The repository license applies to original project code only, not the game, fan missions or third-party mods.
 
-Source and installation packages are not yet published. Contributions and reproducible test reports are welcome.
+Experimental Lua source and manual installation instructions are published in [bridge/](bridge/). No packaged installer is available yet. Contributions and reproducible test reports are welcome.
