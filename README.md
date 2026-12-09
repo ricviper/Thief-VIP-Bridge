@@ -14,7 +14,11 @@ The bridge addresses resource priority when a fan mission and its separate trans
 
 The core mechanism is a campaign-aware resource priority bridge: it associates an enabled resource package with the selected fan mission and promotes its virtual path through `uber_mod_path` before campaign loading. The bridge does not interpret or translate the package contents.
 
-The official Brazilian edition remains focused on localization. Developers are welcome to fork and adapt the original code for other purposes, such as campaign-specific texture or audio packs, independent fixes, accessibility resources, or alternative mod-priority strategies. These are potential applications, not currently supported or validated features. Adaptations may require changes to package identification, conflict handling and resource loading, as well as independent testing. The existing license applies to the original bridge code; third-party assets remain subject to their own terms.
+The official Brazilian edition remains focused on localization. Developers are welcome to fork and adapt the original code for other purposes, such as campaign-specific texture or audio packs, independent fixes, accessibility resources, or alternative mod-priority strategies. These are not supported features of the stable release. A preliminary hybrid experiment has demonstrated simultaneous PT-BR and partial official HD asset loading in The Black Parade on Windows/Steam; see the research notebook below. Adaptations may require changes to package identification, conflict handling and resource loading, as well as independent testing. The existing license applies to the original bridge code; third-party assets remain subject to their own terms.
+
+## Research & Experiments
+
+[Read the research notebook](research/README.md) — December 9, 2026: resource priority, failed experiments, resource masking, multiple KPF promotion, partial HD compatibility and MCM observations. Includes timestamped log excerpts, evidence limitations and follow-up tests. Experimental findings do not change the stable release or establish universal compatibility.
 
 ## Downloads / Instalação PT-BR
 
