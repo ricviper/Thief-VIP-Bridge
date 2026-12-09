@@ -4,17 +4,19 @@
 
 An independent community project by Ric Viper / Conselho dos Guardiões.
 
-## Status: experimental development
+## Status: Brazilian v1.0 released; international editions experimental
 
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
 
 ## Downloads / Instalação PT-BR
 
-**[Release packages — Brazilian main edition and international alternatives](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v0.14.0-preview)**
+**[Brazilian main edition — v1.0](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v1.0)
+
+[Alternative international preview editions](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v0.14.0-preview)**
 
 **[Guia de instalação em português brasileiro — VIP014-C](bridge/INSTALL-PTBR.md)**
 
-Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The new prefix is implemented but awaits final in-game validation. The ZIP packages require manual installation and the local RML patch; they are not automated installers.
+Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The maintainer approved VIP014-C in a clean installation and alongside MCM. Full regression and GOG testing remain pending. The ZIP packages require manual installation and the local RML patch; they are not automated installers.
 
 ## International editions
 
@@ -22,7 +24,7 @@ Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The n
 
 **Install only ONE bridge language edition at a time.** Each translation KPF must begin with the prefix corresponding to the installed edition, followed by the exact Workshop ID or normalized local FM filename stem. An incorrect prefix or identifier prevents VIP priority assignment, even if the mod is enabled.
 
-Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The original VIP014-B source remains available in bridge/; the Brazilian VIP014-C preview is in experimental/VIP014-C/.
+Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The original VIP014-B source remains available in bridge/; the Brazilian VIP014-C v1.0 source is in experimental/VIP014-C/.
 
 ## Naming convention
 
@@ -35,7 +37,7 @@ The tested VIP014-B prototype uses `CDG_PTBR_` followed by the Steam Workshop ID
 | Local: `endless_rain_1.01.kpf` | `CDG_PTBR_endless_rain_1_01.kpf` |
 | Local: `1MIL_Alcazar_v1.kpf` | `CDG_PTBR_1MIL_Alcazar_v1.kpf` |
 
-Separate international editions use fixed language prefixes. The Brazilian VIP014-C preview implements `PTBR-CDG_` and legacy fallback; use the Portuguese guide above for that release. The examples in this section describe the historical VIP014-B prototype.
+Separate international editions use fixed language prefixes. The Brazilian VIP014-C v1.0 implements `PTBR-CDG_` and legacy fallback; use the Portuguese guide above for that release. The examples in this section describe the historical VIP014-B prototype.
 
 ## Quick tutorial: applying a translation
 
@@ -83,7 +85,7 @@ The bridge handles resource priority, not automatic translation conversion. The 
 
 - VIP013-E: Steam Workshop translation priority and MCM startup integration tested on Windows.
 - VIP014-B: local Endless Rain with campaign metadata verified in logs; Alcazar without campaigninfo.json successfully entered gameplay, and the final session log confirmed active=true and successful priority assignment after correcting the translation filename (December 8, 2026, 20:28). The maintainer reported success.
-- GOG, MCM-free operation, international edition gameplay tests, and full regression testing remain pending.
+- VIP014-C: maintainer reports successful tests in a clean installation without MCM and alongside MCM. GOG, international edition gameplay tests, and full regression testing remain pending.
 
 ## Known limitations
 
