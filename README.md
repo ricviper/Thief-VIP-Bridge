@@ -1,12 +1,20 @@
 # Thief VIP Bridge
 
-**Universal Fan Mission Translation Loader for Thief: The Dark Project Remastered**
+**Dynamic, campaign-aware resource load priority manager for Thief: The Dark Project Remastered**
+
+Originally developed for fan mission translations, with potential applications beyond localization.
 
 An independent community project by Ric Viper / Conselho dos Guardiões.
 
 ## Status: Brazilian v1.0 released; international editions experimental
 
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
+
+## Beyond translations
+
+The core mechanism is a campaign-aware resource priority bridge: it associates an enabled resource package with the selected fan mission and promotes its virtual path through `uber_mod_path` before campaign loading. The bridge does not interpret or translate the package contents.
+
+The official Brazilian edition remains focused on localization. Developers are welcome to fork and adapt the original code for other purposes, such as campaign-specific texture or audio packs, independent fixes, accessibility resources, or alternative mod-priority strategies. These are potential applications, not currently supported or validated features. Adaptations may require changes to package identification, conflict handling and resource loading, as well as independent testing. The existing license applies to the original bridge code; third-party assets remain subject to their own terms.
 
 ## Downloads / Instalação PT-BR
 
