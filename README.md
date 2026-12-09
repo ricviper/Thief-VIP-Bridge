@@ -8,6 +8,14 @@ An independent community project by Ric Viper / Conselho dos Guardiões.
 
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
 
+## International editions
+
+[Choose your language edition and read the installation instructions](international/README.md).
+
+**Install only ONE bridge language edition at a time.** Each translation KPF must begin with the prefix corresponding to the installed edition, followed by the exact Workshop ID or normalized local FM filename stem. An incorrect prefix or identifier prevents VIP priority assignment, even if the mod is enabled.
+
+Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The original Brazilian edition is unchanged.
+
 ## Naming convention
 
 The tested VIP014-B prototype uses `CDG_PTBR_` followed by the Steam Workshop ID or the local campaign filename stem, with interior dots replaced by underscores.
@@ -19,7 +27,7 @@ The tested VIP014-B prototype uses `CDG_PTBR_` followed by the Steam Workshop ID
 | Local: `endless_rain_1.01.kpf` | `CDG_PTBR_endless_rain_1_01.kpf` |
 | Local: `1MIL_Alcazar_v1.kpf` | `CDG_PTBR_1MIL_Alcazar_v1.kpf` |
 
-The proposed next version will support configurable language/community prefixes, including `PTBR-CDG_`, with legacy compatibility. This is not yet implemented or tested.
+Separate international editions now use fixed language prefixes. The proposed Brazilian `PTBR-CDG_` migration and legacy compatibility have not been implemented.
 
 ## Quick tutorial: applying a translation
 
@@ -61,13 +69,13 @@ Existing NewDark/Thief Gold fan mission translations can be adapted for Remaster
 
 5. Follow the player steps above and test objectives, difficulty labels, books, maps and subtitles in-game. For Workshop releases use the Workshop item ID instead of the local archive stem. Only distribute translations you have permission to share.
 
-The bridge handles resource priority, not automatic translation conversion. The example uses the current prototype prefix; configurable international prefixes are planned.
+The bridge handles resource priority, not automatic translation conversion. The example uses the current prototype prefix; separate international editions use their corresponding fixed prefixes.
 
 ## Test history
 
 - VIP013-E: Steam Workshop translation priority and MCM startup integration tested on Windows.
 - VIP014-B: local Endless Rain with campaign metadata verified in logs; Alcazar without campaigninfo.json successfully entered gameplay, and the final session log confirmed active=true and successful priority assignment after correcting the translation filename (December 8, 2026, 20:28). The maintainer reported success.
-- GOG, MCM-free operation, multilingual configuration, and full regression testing remain pending.
+- GOG, MCM-free operation, international edition gameplay tests, and full regression testing remain pending.
 
 ## Known limitations
 
@@ -76,7 +84,7 @@ The prototype assumes the standard `uber_mod_path` baseline and does not preserv
 ## Roadmap
 
 - Original VIP014-B Lua source and manual installation guide published; packaged installer pending.
-- Add configurable language prefixes and explicit conflict handling.
+- Separate international source editions published; validate in-game and add explicit conflict handling.
 - Test Workshop/local switching, disabled translations, MCM-free startup and GOG.
 - Provide reversible installation without redistributing proprietary game files.
 
