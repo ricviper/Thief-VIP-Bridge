@@ -1,8 +1,8 @@
 # Thief VIP Bridge — Guia de instalação PT-BR (VIP014-C)
 
-**Prévia experimental | Conselho dos Guardiões**
+**Versão 1.0 | Conselho dos Guardiões**
 
-[Baixar a edição brasileira](https://github.com/ricviper/Thief-VIP-Bridge/releases/download/v0.14.0-preview/Thief_VIP_Bridge_PTBR-CDG.zip)
+[Baixar a edição brasileira](https://github.com/ricviper/Thief-VIP-Bridge/releases/download/v1.0/Thief_VIP_Bridge_PTBR-CDG.zip)
 
 A preparação é feita uma vez para utilizar traduções compatíveis de Fan Missions pelo menu nativo do Thief Remastered. A ponte reconhece a campanha selecionada, verifica a tradução habilitada e atribui prioridade aos seus recursos. Não converte traduções antigas automaticamente.
 
@@ -83,9 +83,9 @@ Thief The Dark Project Remastered/
   mods/
 ```
 
-## 4. Habilite os arquivos locais
+## 4. Configuração obrigatória: -local
 
-Na biblioteca Steam, abra Propriedades do jogo > Geral > Opções de inicialização e acrescente -local, preservando outras opções necessárias. Esse é o mecanismo usado pelo protótipo; confira os marcadores no log antes de considerar a instalação bem-sucedida.
+Na biblioteca Steam, abra Propriedades do jogo > Geral > Opções de inicialização e acrescente -local, preservando outras opções necessárias. Mantenha esse parâmetro enquanto utilizar a ponte. Sem ele, os arquivos locais necessários não serão carregados. Confira os marcadores no log para verificar a instalação.
 
 ## 5. Instale e ative a tradução
 
@@ -119,7 +119,7 @@ Feche o jogo. Restaure os arquivos e configurações do backup. Se não havia ar
 
 ## Estado dos testes
 
-A VIP014-B foi testada no Windows com MCM presente, no Remastered 1.1.7314/Kex 4.9. A VIP014-C altera o reconhecimento dos prefixos e ainda aguarda validação completa no jogo, especialmente em ambiente limpo, sem MCM, e com Workshop. A versão GOG, outros idiomas e regressões completas permanecem pendentes.
+A VIP014-B foi testada no Windows com MCM presente, no Remastered 1.1.7314/Kex 4.9. A VIP014-C foi aprovada pelo mantenedor em ambiente limpo, sem MCM, e também em conjunto com MCM. A versão GOG, outros idiomas e regressões completas permanecem pendentes.
 
 O protótipo pressupõe uber_mod_path padrão (./res+kpf:/ubermod) e não preserva caminhos personalizados de prioridade. Outros mods habilitados podem continuar contribuindo recursos pelos caminhos normais. Não há garantia de compatibilidade com futuras atualizações do jogo. Não são redistribuídos arquivos proprietários, campanhas ou traduções neste pacote.
 
