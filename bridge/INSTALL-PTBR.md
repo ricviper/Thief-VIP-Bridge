@@ -6,7 +6,7 @@
 
 A preparação é feita uma vez para utilizar traduções compatíveis de Fan Missions pelo menu nativo do Thief Remastered. A ponte reconhece a campanha selecionada, verifica a tradução habilitada e atribui prioridade aos seus recursos. Não converte traduções antigas automaticamente.
 
-> **Atenção — compatibilidade de prefixos (11/12/2026):** a VIP Bridge v1.0 brasileira (VIP014-C) reconhece **PTBR-CDG_** como padrão e **CDG_PTBR_** como alternativa legada. O prefixo curto **PT_ ainda não é reconhecido por esta versão**. Caso tenha recebido um KPF compatível com o nome PT_, feche o jogo e renomeie somente o prefixo para PTBR-CDG_, mantendo o ID ou nome normalizado da FM e a extensão .kpf. Não descompacte, não altere os recursos internos e não mantenha cópias duplicadas. O suporte a PT_ está em preparação e depende de validação antes da publicação.
+> **Atenção — compatibilidade de prefixos (11/12/2026):** a VIP Bridge v1.0 brasileira reconhece PTBR-CDG_ como padrão e CDG_PTBR_ como alternativa legada. PT_ ainda não é reconhecido. Se recebeu um KPF compatível com PT_, feche o jogo, renomeie apenas o prefixo para PTBR-CDG_ e preserve o identificador e a extensão .kpf. Não descompacte nem mantenha duplicatas.
 
 ## 1. Preparação
 
@@ -25,65 +25,12 @@ local/menu/lua/cdg_bridge.lua
 
 Não misture arquivos Lua de versões ou idiomas diferentes. Não sobrescreva arquivos de outros mods sem backup e avaliação de conflitos.
 
-## 3. Prepare o menu de campanhas (RML)
+## 3. Nenhuma alteração manual do RML
 
-Abra seu próprio base.kpf com um gerenciador de arquivos compatível com ZIP e extraia apenas menu/dialog_campaigns.rml. Não altere nem reempacote base.kpf.
+Na edição brasileira v1.0 (VIP014-C), a instalação mínima foi confirmada em 11/12/2026 no Windows/Steam, com The Black Parade e Endless Rain do Workshop. Extraia a pasta local fornecida e mantenha os dois Lua juntos. Não extraia, crie ou edite dialog_campaigns.rml; não altere base.kpf nem cam_mod.ini manualmente. O modscript.lua consulta os mods habilitados dinamicamente.
 
-Salve a cópia extraída em local/menu/dialog_campaigns.rml na pasta do jogo. Se já houver uma substituição local desse menu, preserve-a e avalie a compatibilidade antes de aplicar as alterações. Abra a cópia local em um editor de texto e faça as três alterações abaixo, mantendo o restante do arquivo intacto.
+Um crash inicial não teve causa esclarecida; a sessão seguinte e uma repetição com configurações e saves zerados concluíram a troca entre as duas campanhas com prioridade VIP correta e sem novo crash. GOG, outras edições, FMs avulsas nesta instalação mínima e regressões completas ainda precisam de validação. A instrução antiga de editar o RML pertence ao procedimento experimental anterior.
 
-### Alteração A — carregar o script
-
-Localize:
-
-```xml
-<script src="lua/campaign.lua"></script>
-```
-
-Imediatamente abaixo, acrescente:
-
-```xml
-<script src="lua/cdg_bridge.lua"></script>
-```
-
-### Alteração B — consultar os mods habilitados
-
-Dentro do body, antes de campaign_window_title, insira:
-
-```xml
-<div id="cdg_probe" data-model="shock2_mods" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;">
-    <div class="cdg_probe_row" data-for="installed_mods" data-attr-modname="it.name" data-attr-enabled="it.enabled" data-class-cdg_enabled="it.enabled"></div>
-</div>
-```
-
-### Alteração C — conectar a seleção da campanha
-
-Localize o atributo:
-
-```xml
-onclick="campaign.select(element)"
-```
-
-Substitua por:
-
-```xml
-onclick="cdg_bridge.select(element)"
-```
-
-Salve a cópia local. Não altere outros elementos nem duplique as inserções. Se os trechos esperados não existirem, interrompa a instalação e verifique a versão do jogo ou conflitos com outros mods.
-
-A estrutura final é:
-
-```text
-Thief The Dark Project Remastered/
-  base.kpf (intacto)
-  local/
-    menu/
-      dialog_campaigns.rml
-      lua/
-        modscript.lua
-        cdg_bridge.lua
-  mods/
-```
 
 ## 4. Configuração obrigatória: -local
 
@@ -113,7 +60,7 @@ Exemplo esperado para The Black Parade:
 TARGET=kpf:/mods/PTBR-CDG_3850240513+./res+kpf:/ubermod
 ```
 
-Verifique também os livros, objetivos, mapas e legendas dentro da campanha. Se não funcionar, confira -local, os três arquivos locais, a nomenclatura do KPF, o estado do mod e o recarregamento da campanha.
+Verifique também os livros, objetivos, mapas e legendas dentro da campanha. Se não funcionar, confira -local, os dois arquivos Lua, a nomenclatura do KPF, o estado do mod e o recarregamento da campanha.
 
 ## 7. Desinstalação
 

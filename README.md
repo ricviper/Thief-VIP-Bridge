@@ -32,7 +32,7 @@ The official Brazilian edition remains focused on localization. Developers are w
 
 **[Guia de instalação em português brasileiro — VIP014-C](bridge/INSTALL-PTBR.md)**
 
-Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The maintainer approved VIP014-C in a clean installation and alongside MCM. Full regression and GOG testing remain pending. The ZIP packages require manual installation and the local RML patch; they are not automated installers.
+Brazilian VIP014-C uses `PTBR-CDG_` with `CDG_PTBR_` as a legacy fallback. The maintainer approved VIP014-C in a clean installation and alongside MCM. Full regression and GOG testing remain pending. For the Brazilian v1.0 ZIP, extract the supplied local folder, add -local on Steam, install compatible KPFs in mods/, and enable them in the native Mods menu. No manual dialog_campaigns.rml patch is required in the tested Workshop scenario. On 2026-12-11, a clean-config/save retest verified correct VIP selection for The Black Parade and Endless Rain without a local RML file or a new crash. One earlier access violation remains unexplained. International previews and other scenarios are not covered by this result.
 
 ## International editions
 
