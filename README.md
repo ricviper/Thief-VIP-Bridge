@@ -8,6 +8,10 @@ An independent community project by Ric Viper / Conselho dos Guardiões.
 
 ## Status: Brazilian v1.0 released; international editions experimental
 
+> **Compatibility notice (2026-12-11):** Brazilian Bridge v1.0 (VIP014-C) recognizes **PTBR-CDG_** first and **CDG_PTBR_** as a legacy fallback. **PT_ is not supported in the published v1.0 ZIP.** If a compatible translation uses PT_, close the game and rename only that prefix to PTBR-CDG_, keeping the campaign identifier and .kpf extension unchanged. Do not unpack the KPF or keep duplicate copies. PT_ support is planned for a future validated update.
+
+> **Atenção — compatibilidade de prefixos (11/12/2026):** a VIP Bridge v1.0 brasileira (VIP014-C) reconhece **PTBR-CDG_** como padrão e **CDG_PTBR_** como alternativa legada. O prefixo curto **PT_ ainda não é reconhecido por esta versão**. Caso tenha recebido um KPF compatível com o nome PT_, feche o jogo e renomeie somente o prefixo para PTBR-CDG_, mantendo o ID ou nome normalizado da FM e a extensão .kpf. Não descompacte, não altere os recursos internos e não mantenha cópias duplicadas. O suporte a PT_ está em preparação e depende de validação antes da publicação.
+
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
 
 ## Beyond translations

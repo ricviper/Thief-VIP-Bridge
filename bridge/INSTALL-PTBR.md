@@ -6,6 +6,8 @@
 
 A preparação é feita uma vez para utilizar traduções compatíveis de Fan Missions pelo menu nativo do Thief Remastered. A ponte reconhece a campanha selecionada, verifica a tradução habilitada e atribui prioridade aos seus recursos. Não converte traduções antigas automaticamente.
 
+> **Atenção — compatibilidade de prefixos (11/12/2026):** a VIP Bridge v1.0 brasileira (VIP014-C) reconhece **PTBR-CDG_** como padrão e **CDG_PTBR_** como alternativa legada. O prefixo curto **PT_ ainda não é reconhecido por esta versão**. Caso tenha recebido um KPF compatível com o nome PT_, feche o jogo e renomeie somente o prefixo para PTBR-CDG_, mantendo o ID ou nome normalizado da FM e a extensão .kpf. Não descompacte, não altere os recursos internos e não mantenha cópias duplicadas. O suporte a PT_ está em preparação e depende de validação antes da publicação.
+
 ## 1. Preparação
 
 Feche o jogo. Na Steam, clique com o botão direito em Thief Remastered > Gerenciar > Explorar arquivos locais. Essa é a pasta que contém base.kpf.
