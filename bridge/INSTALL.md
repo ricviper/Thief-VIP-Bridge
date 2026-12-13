@@ -1,51 +1,22 @@
-# VIP014-B — experimental installation
+# Thief VIP Bridge v1.1 (VIP014-E) — installation guide
 
-Tested on Windows, Thief: The Dark Project Remastered 1.1.7314, Kex 4.9, with MCM present. Back up existing menu overrides and configuration files first. Close the game before installation.
+[Download v1.1](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v1.1) · [Guia em português](INSTALL-PTBR.md)
 
-## Install
+1. Close Thief. In Steam, open **Manage → Browse local files**. Use the folder containing `base.kpf`.
+2. Back up existing overrides in `local/menu`. Copy the release ZIP’s `local` folder into the game folder. Keep both Lua files from the same package. Install only one bridge edition and use only one priority manager at a time.
+3. Add `-local` to the game's Steam launch options and keep it enabled when using the Bridge.
+4. Install the original fan mission. Put the matching translation KPF in `mods` without unpacking it. Open **Extras → Mods**, enable the translation, apply changes, and load the campaign. If it is already loaded, switch away and back.
 
-1. Copy the two Lua files from this directory's `local/menu/lua/` into the matching path under your game installation.
-2. Obtain `menu/dialog_campaigns.rml` from your own installed `base.kpf` (a ZIP-compatible archive), or inspect an existing local override for compatibility. Save a copy as `local/menu/dialog_campaigns.rml` in the game directory. Do not modify base.kpf.
-3. Apply the three minimal edits below to that copy. The complete proprietary game menu is intentionally not redistributed.
-4. Enable the engine's local override mechanism (the prototype uses `-local`; for Steam, add it to the game's launch options). Confirm the bridge startup marker in the game log.
-5. Install translation KPFs in `mods/`, enable them in Extras > Mods and apply, then select the matching campaign.
+No manual changes to `dialog_campaigns.rml`, `base.kpf`, or `cam_mod.ini` are needed in the tested setup.
 
-### Menu patch
+## Package names
 
-Immediately after the existing campaign.lua script tag, add:
+The Bridge picks the highest-ranked enabled match: **`PT_` → `PTBR_` → `PTBR-CDG_`**. Conselho packages use `PTBR_`, e.g. `PTBR_3850240513.kpf` (The Black Parade) and `PTBR_3849793366.kpf` (Endless Rain). Existing `PTBR-CDG_` packages still work. Keep only one enabled copy per campaign. The old `CDG_PTBR_` fallback from v1.0 is not recognized in v1.1.
 
-```xml
-<script src="lua/cdg_bridge.lua"></script>
-```
+Use the exact Workshop item ID. For local FMs, the code recognizes the campaign filename stem with interior dots replaced by underscores, but local FMs have not been validated in this release.
 
-Inside the body, before the campaign title, insert:
+Check `kexengine.log` for `[CDG VIP 014E START]` / `[CDG VIP 014E MENU]`: `TARGET` starts with the active translation path or returns to `./res+kpf:/ubermod` when no translation is enabled.
 
-```xml
-<div id="cdg_probe" data-model="shock2_mods" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;">
-    <div class="cdg_probe_row" data-for="installed_mods" data-attr-modname="it.name" data-attr-enabled="it.enabled" data-class-cdg_enabled="it.enabled"></div>
-</div>
-```
+To uninstall, close Thief and restore your backup or remove only the supplied Lua files. Remove `-local` only if no other mod uses it.
 
-Change the campaign selection handler from `onclick="campaign.select(element)"` to `onclick="cdg_bridge.select(element)"`.
-
-## Naming
-
-Use the current tested prefix `CDG_PTBR_`. Examples:
-
-- Workshop: `CDG_PTBR_3850240513.kpf`
-- Local FM `1MIL_Alcazar_v1.kpf`: `CDG_PTBR_1MIL_Alcazar_v1.kpf`
-- Local FM `endless_rain_1.01.kpf`: `CDG_PTBR_endless_rain_1_01.kpf`
-
-The new PTBR-CDG prefix and generic language configuration are not yet implemented. For experimental adaptation to another language, both Lua files must use the same replacement prefix. This is not yet a validated multilingual release.
-
-## Check
-
-Look for `[CDG VIP 014B START]` and `[CDG VIP 014B MENU]` in kexengine.log. The expected translation should be active and the TARGET should begin with its KPF virtual path. Switch campaigns after changing the enabled translation.
-
-## Uninstall
-
-Close the game. Restore your backed-up overrides and configuration if applicable. Remove only files and launch options added specifically for this bridge; retain other mods' files. Do not delete the entire local directory. Restore the previous priority settings if needed.
-
-## Caveats
-
-This is a source-only experimental snapshot, not a packaged installer. Existing custom uber_mod_path values are not preserved by this prototype. Menu conflicts, MCM-free operation, GOG, other languages, direct startup paths and full regression testing remain to be validated. No game binaries, proprietary menu files, fan missions or translations are included.
+**Validated:** Windows/Steam with The Black Parade and Endless Rain from Steam Workshop. GOG and local FMs still require separate validation. The international previews are unchanged.
