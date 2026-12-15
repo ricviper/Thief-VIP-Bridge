@@ -8,7 +8,7 @@ An independent community project by Ric Viper / Conselho dos Guardiões.
 
 ## Status: v1.1 (VIP014-E)
 
-Validated on Windows/Steam with The Black Parade and Endless Rain from Steam Workshop. GOG and local FMs are not yet validated in this release. International previews remain experimental and unchanged.
+Validated on Windows/Steam with The Black Parade and Endless Rain from Steam Workshop. GOG and local FMs are not yet validated in this release. International HOME H6 previews are published separately; the Brazilian v1.1 release remains unchanged.
 
 The bridge addresses resource priority when a fan mission and its separate translation package are both loaded. It identifies the selected campaign and enabled translation mod through the game's Lua/RmlUi interface, then sets `uber_mod_path` before campaign loading. No modification of the original fan mission or base.kpf is required by the tested external bridge.
 
@@ -26,7 +26,7 @@ The official Brazilian edition remains focused on localization. Developers are w
 
 - [Thief VIP Bridge v1.1](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v1.1)
 - [Guia de instalação em português](bridge/INSTALL-PTBR.md) · [English installation guide](bridge/INSTALL.md)
-- [International previews](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v0.14.0-preview)
+- [International HOME H6 previews](https://github.com/ricviper/Thief-VIP-Bridge/releases/tag/v0.15.0-preview)
 
 ## International editions
 
@@ -34,7 +34,7 @@ The official Brazilian edition remains focused on localization. Developers are w
 
 **Install only ONE bridge language edition at a time.** Each translation KPF must begin with the prefix corresponding to the installed edition, followed by the exact Workshop ID or normalized local FM filename stem. An incorrect prefix or identifier prevents VIP priority assignment, even if the mod is enabled.
 
-Nine experimental editions are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). Both Lua files in each edition have been verified against the VIP014-B source with only the prefix changed. In-game international testing remains pending. The current VIP014-E sources are under bridge/. The old v1.0 remains available as a separate tagged release.
+Nine international HOME H6 previews are available: Spanish (ES_), Russian (RU_), French (FR_), German (DE_), Italian (IT_), Polish (PL_), Czech (CS_), Japanese (JA_) and Chinese (ZH_). RU was tested on Steam/Workshop and local ZIP/KPF campaigns. The other eight editions are prefix-only adaptations and await independent in-game validation. See the international guide for evidence and limitations. The Brazilian VIP014-E sources under bridge/ and stable v1.1 release remain unchanged. Do not use VIP Bridge together with VIP Mod Manager (VMM).
 
 ## Naming convention
 
